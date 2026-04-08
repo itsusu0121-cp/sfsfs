@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1f2937;
+      background: #f7f5f2;
+      accent-color: #f9a8d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      /* Remove background gradients to let the image show */
+      /* background: radial-gradient(circle at top left, rgba(255, 218, 229, 0.5), transparent 26%),
+                  radial-gradient(circle at bottom right, rgba(255, 239, 219, 0.45), transparent 24%),
+                  linear-gradient(180deg, #fff5f3 0%, #ffe9e6 35%, #fff8f2 100%); */
+      background: none;
+      line-height: 1.75;
+    }
+
+    .background-pops {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .pop-pink,
+    .pop-orange,
+    .pop-lavender,
+    .pop-mint,
+    .flower-blur {
+      position: absolute;
+      filter: blur(32px);
+      opacity: 0.75;
+    }
+
+    .heart {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      transform: rotate(-45deg);
+      opacity: 0.9;
+    }
+
+    .flower {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 18px 45px rgba(245, 158, 11, 0.18);
+      overflow: hidden;
+    }
+
+    .flower::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 30%, rgba(245, 158, 11, 0.95) 31% 42%, transparent 43%),
+        radial-gradient(circle at 50% 0%, #fde68a 0 20%, transparent 21%),
+        radial-gradient(circle at 50% 100%, #fde68a 0 20%, transparent 21%),
+        radial-gradient(circle at 0% 50%, #fde68a 0 20%, transparent 21%),
+        radial-gradient(circle at 100% 50%, #fde68a 0 20%, transparent 21%),
+        radial-gradient(circle at 20% 20%, #fde68a 0 16%, transparent 17%),
+        radial-gradient(circle at 80% 20%, #fde68a 0 16%, transparent 17%),
+        radial-gradient(circle at 20% 80%, #fde68a 0 16%, transparent 17%),
+        radial-gradient(circle at 80% 80%, #fde68a 0 16%, transparent 17%);
+      filter: blur(0.4px);
+    }
+
+    .flower::after {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #7c2d12 0 22%, #92400e 25% 55%, #713f12 58% 100%);
+      box-shadow: inset 0 0 0 6px rgba(252, 211, 77, 0.6);
+    }
+
+    .flower.small {
+      width: 72px;
+      height: 72px;
+    }
+
+    .flower.large {
+      width: 116px;
+      height: 116px;
+    }
+
+    .flower.one { top: 12%; left: 6%; animation-delay: 0s; }
+    .flower.two { top: 18%; right: 10%; animation-delay: 0.8s; }
+    .flower.three { bottom: 22%; left: 12%; animation-delay: 0.4s; }
+    .flower.four { bottom: 14%; right: 20%; animation-delay: 1.3s; }
+
+    .flower {
+      animation: float 7.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-8px) rotate(2deg) scale(1.03); }
+      50% { transform: translateY(-4px) rotate(-1deg) scale(1.02); }
+      75% { transform: translateY(-10px) rotate(1deg) scale(1.04); }
+    }
+
+    .pop-pink {
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 181, 198, 0.28);
+      top: 10%;
+      left: -3%;
+    }
+
+    .pop-orange {
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 214, 199, 0.32);
+      bottom: 10%;
+      right: -3%;
+    }
+
+    .pop-lavender {
+      width: 180px;
+      height: 180px;
+      background: rgba(210, 180, 255, 0.22);
+      top: 60%;
+      left: 8%;
+      filter: blur(36px);
+    }
+
+    .pop-mint {
+      width: 120px;
+      height: 120px;
+      background: rgba(180, 255, 230, 0.18);
+      bottom: 18%;
+      left: 24%;
+      filter: blur(28px);
+    }
+
+    .heart {
+      width: 42px;
+      height: 42px;
+      background: radial-gradient(circle at 50% 35%, #ffe4ed 0 40%, transparent 42%),
+                  linear-gradient(135deg, #fda4af 0 40%, transparent 42%);
+      transform: rotate(-45deg);
+      border-radius: 42% 42% 0 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fda4af;
+      top: -18px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 18px;
+    }
+
+    .heart-one { top: 14%; left: 18%; animation: heart-breathe 5s ease-in-out infinite; }
+    .heart-two { top: 28%; right: 16%; animation: heart-breathe 6.5s ease-in-out infinite; }
+    .heart-three { bottom: 18%; left: 20%; animation: heart-breathe 4.8s ease-in-out infinite; }
+    .heart-four { top: 60%; left: 12%; animation: heart-breathe 7.2s ease-in-out infinite; }
+    .heart-five { bottom: 12%; right: 18%; animation: heart-breathe 5.8s ease-in-out infinite; }
+    .heart-six { top: 38%; right: 8%; animation: heart-breathe 6.7s ease-in-out infinite; }
+
+    @keyframes heart-breathe {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-45deg); opacity: 0.75; }
+      50% { transform: translateY(-6px) scale(1.08) rotate(-45deg); opacity: 1; }
+    }
+
+    .star {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      color: #fde047;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45));
+    }
+
+    .star::before {
+      content: '✦';
+    }
+
+    .star-one { top: 12%; left: 20%; }
+    .star-two { top: 32%; right: 18%; }
+    .star-three { bottom: 24%; left: 24%; }
+
+    .star-one,
+    .star-two,
+    .star-three {
+      animation: star-pop 6s ease-in-out infinite;
+    }
+
+    @keyframes star-pop {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.35) rotate(15deg); opacity: 0.65; }
+    }
+
+    .section-heading {
+      margin-bottom: 1rem;
+      font-size: clamp(1.75rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      color: #2c2540;
+      position: relative;
+    }
+
+    .section-heading::before {
+      content: '🌻';
+      position: relative;
+      display: inline-block;
+      margin-right: 0.9rem;
+      transform: translateY(2px);
+    }
+
+    .page-inner {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 0 0 4rem;
+    }
+
+    section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+      will-change: opacity, transform;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 0;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin-bottom: 1.2rem;
+      color: #9d7c9f;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      max-width: 12ch;
+      color: #2b2e3b;
+    }
+
+    .subtext {
+      color: #5d5a68;
+      font-size: 1.05rem;
+      max-width: 44ch;
+      margin: 0 auto 2.2rem;
+    }
+
+    .button-group {
+      display: inline-flex;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(155, 81, 136, 0.18);
+    }
+
+    .button {
+      border: 1px solid rgba(147, 110, 144, 0.24);
+      background: linear-gradient(135deg, rgba(249, 168, 212, 0.95), rgba(255, 244, 239, 0.95));
+      color: #3a2f3f;
+      padding: 1rem 1.7rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 220px;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      opacity: 0.96;
+      box-shadow: 0 18px 40px rgba(155, 81, 136, 0.24);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .section-copy {
+      max-width: 720px;
+      color: #5a5367;
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .content-block {
+      padding: 6rem 0 3rem;
+    }
+
+    .message-block,
+    .final-block {
+      padding-top: 4rem;
+    }
+
+    .message-card,
+    .final-card,
+    .memory-card {
+      background: rgba(255, 250, 248, 0.95);
+      border: 1px solid rgba(196, 169, 182, 0.45);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 24px 70px rgba(121, 75, 122, 0.10);
+      backdrop-filter: blur(16px);
+    }
+
+    .message-card p {
+      margin-bottom: 1.25rem;
+      color: #4d4457;
+    }
+
+    .message-card,
+    .final-card,
+    .memory-card {
+      background: rgba(255, 250, 248, 0.95);
+      border: 1px solid rgba(196, 169, 182, 0.45);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 24px 70px rgba(121, 75, 122, 0.10);
+      backdrop-filter: blur(16px);
+    }
+
+    .message-card p {
+      margin-bottom: 1.25rem;
+      color: #4d4457;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .realization-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .realization-card {
+      background: #fff6f8;
+      border: 1px solid rgba(204, 177, 190, 0.7);
+      border-radius: 22px;
+      padding: 1.7rem;
+      min-height: 160px;
+      display: flex;
+      align-items: flex-start;
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .realization-card:hover,
+    .realization-card:focus-within {
+      transform: translateY(-6px);
+      border-color: rgba(225, 159, 187, 0.9);
+      background: #fff0f4;
+    }
+
+    .realization-card span {
+      display: inline-block;
+      color: #ad7590;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .realization-card strong {
+      font-size: 1.1rem;
+      line-height: 1.4;
+      color: #3c3040;
+    }
+
+    .memories-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .memory-card {
+      padding: 1.4rem 1.6rem;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 236, 240, 0.95);
+    }
+
+    .memory-card p {
+      color: #544a58;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .final-block {
+      text-align: center;
+    }
+
+    .final-copy {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .footer {
+      color: #7c6f83;
+      font-size: 0.96rem;
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    .photo-badge {
+      width: 72px;
+      height: 72px;
+      margin: 2rem auto 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(249, 168, 212, 0.9);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      background: #fff;
+    }
+
+    .photo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 5rem 0 4rem;
+      }
+
+      .hero-inner {
+        padding: 0 1rem;
+      }
+
+      .section-copy,
+      .message-card,
+      .realization-card,
+      .memory-card {
+        font-size: 1rem;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .button-group {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-pops">
+    <div class="pop-pink"></div>
+    <div class="pop-orange"></div>
+    <div class="pop-lavender"></div>
+    <div class="pop-mint"></div>
+    <div class="flower-blur"></div>
+    <div class="flower one"></div>
+    <div class="flower two small"></div>
+    <div class="flower three"></div>
+    <div class="flower four small"></div>
+    <div class="heart heart-one"></div>
+    <div class="heart heart-two"></div>
+    <div class="heart heart-three"></div>
+    <div class="heart heart-four"></div>
+    <div class="heart heart-five"></div>
+    <div class="heart heart-six"></div>
+    <div class="star star-one"></div>
+    <div class="star star-two"></div>
+    <div class="star star-three"></div>
+    <div class="sparkle sparkle-one"></div>
+    <div class="sparkle sparkle-two"></div>
+    <div class="sparkle sparkle-three"></div>
+    <div class="sparkle sparkle-four"></div>
+    <div class="sparkle sparkle-five"></div>
+    <div class="sparkle sparkle-six"></div>
+    <div class="sparkle sparkle-seven"></div>
+    <div class="sparkle sparkle-eight"></div>
+  </div>
+  <main class="page-inner">
+    <section class="hero visible" id="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">For my baby sloth</div>
+        <h1>I didn’t understand things properly… and I’m sorry. 🌻</h1>
+        <p class="subtext">I hope you read this.</p>
+        <div class="button-group">
+          <button class="button" id="scrollButton" type="button">Baccha Scroll Down</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-block message-block" id="message">
+      <div class="section-heading">Apology To My Sweetest Princess</div>
+      <div class="message-card">
+        <p>I really messed up things...</p>
+        <p>I didn't think from your end, your side what you want and what you don't</p>
+        <p>What i promised to you was until and unless you call me i won't come there but by telling that thing i really made you angry which was not my intention...</p>
+        <p>I'm really really sorry for my impulsive decision.  </p>
+        <p>Baccha if mai uder hota toh i would have take a nice bouquet full of flowers, some chocolates plus ice cream, some cute things and stand near to your home until aap muje maaf kardete and put a cute smile on your cute face... i really love you and never ever want to lose you in any situation like mai sapne bhi yeh soch nahi sakta... please muje maaf kardo...</p>
+        <p>Love you, and please take care.</p>
+      </div>
+    </section>
+
+    <section class="content-block" id="realization">
+      <div class="section-heading">What I realized</div>
+      <div class="grid realization-grid">
+        <div class="realization-card" tabindex="0">
+          
+          <strong>I rushed things</strong>
+        </div>
+        <div class="realization-card" tabindex="0">
+          
+          <strong>I didn’t fully respect your space</strong>
+        </div>
+        <div class="realization-card" tabindex="0">
+          
+          <strong>I assumed instead of understanding</strong>
+        </div>
+        <div class="realization-card" tabindex="0">
+          
+          <strong>Share and ask you before doing anything</strong>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="content-block final-block" id="final">
+      <div class="section-heading">Just wanted to say sorry properly.</div>
+      <div class="final-copy">
+        <div class="section-copy">I hope this finds you gently, and I’m grateful you read this.</div>
+      </div>
+      <div class="button-group" style="justify-content: center;">
+        <button class="button" type="button">Take care Ladoo.</button>
+      </div>
+    </section>
+
+    <footer class="footer">That’s all. Take care.</footer>
+    <div class="photo-badge">
+      <img src="img1.jpeg" alt="Your photo">
+    </div>
+  </main>
+
+  <style>
+    .child-photo-section {
+      margin-top: 60px;
+      text-align: center;
+      opacity: 0.88;
+    }
+    .child-photo-border {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 7px;
+      background: repeating-radial-gradient(
+        circle,
+        #f9a8d4 0px,
+        #f9a8d4 7px,
+        #d1fae5 7px,
+        #d1fae5 14px,
+        #fef6e4 14px,
+        #fef6e4 21px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .child-photo-img {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+      border: none;
+      display: block;
+    }
+    .child-photo-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #8b8b8b;
+      text-transform: lowercase;
+      letter-spacing: 0.01em;
+      opacity: 0.85;
+      font-family: inherit;
+    }
+  </style>
+
+  <style>
+    .background-image-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      background: url('img1.jpeg') center center/cover no-repeat;
+      filter: blur(18px) brightness(0.82) saturate(1.1);
+      opacity: 0.38;
+      pointer-events: none;
+    }
+  </style>
+
+  <script>
+    const scrollButton = document.getElementById('scrollButton');
+    const messageSection = document.getElementById('message');
+
+    scrollButton.addEventListener('click', () => {
+      messageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.15,
+    });
+
+    document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+  </script>
+</body>
+</html>
